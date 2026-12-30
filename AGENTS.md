@@ -8,11 +8,15 @@ Keep tests next to the code they cover using the `*.spec.ts` pattern, for exampl
 ## Build, Test, and Development Commands
 Use Node `18.19.0` from `.nvmrc`.
 
-- `npm install`: install dependencies from `package-lock.json`.
-- `npm start`: run the dev server at `http://localhost:4200/`.
-- `npm run build`: create a production build in `dist/`.
+- `devbox run install`: install dependencies from `package-lock.json` using the repo's Node baseline.
+- `devbox run start`: run the dev server at `http://localhost:4200/`.
+- `devbox run build`: create a production build in `dist/`.
+- `devbox run test`: run unit tests with Karma and Jasmine.
+- `npm install`: install dependencies directly when you are intentionally not using Devbox.
+- `npm start`: run the dev server directly when you are intentionally not using Devbox.
+- `npm run build`: create a production build in `dist/` without Devbox.
 - `npm run watch`: rebuild on file changes with the development configuration.
-- `npm test`: run unit tests with Karma and Jasmine.
+- `npm test`: run unit tests with Karma and Jasmine without Devbox.
 - `ng generate component feature-name`: scaffold a standalone SCSS component.
 
 ## Coding Style & Naming Conventions
@@ -24,6 +28,10 @@ Use Angular naming defaults:
 - files in kebab-case, such as `material-table.component.ts`
 
 No ESLint or Prettier config is committed yet, so keep changes small, readable, and consistent with the existing Angular CLI style.
+
+Keep changes compatible with Angular 16.1. Do not introduce Angular 17+ template control flow such as `@if`, `@for`, deferred views, or other newer-only APIs unless a later upgrade phase changes the baseline.
+
+This repository defaults to standalone Angular components, directives, and pipes. Preserve that direction when adding UI unless an existing file or feature clearly requires a different pattern. Prefer Angular Material primitives already in the project, and keep accessibility intact for labels, keyboard behavior, and focus handling.
 
 ## Testing Guidelines
 Unit tests use Jasmine with the Angular TestBed through Karma. Add or update a colocated `*.spec.ts` file for each behavior change. Cover component creation, relevant inputs/outputs, and rendered DOM for UI changes. Run `npm test` before opening a PR; use `ng test --code-coverage` when you need a local coverage check.
